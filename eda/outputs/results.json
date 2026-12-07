@@ -1,0 +1,901 @@
+{
+  "n_barangays": 183,
+  "pidsr_all_rows": 74880,
+  "cat_freq": {
+    "freq": {
+      "W": 6240
+    },
+    "source_name": {
+      "PIDSR-DOH": 6240
+    },
+    "source_filename": {
+      "City-weekly_2008-2022": 6240
+    },
+    "disease_common_name": {
+      "ACUTE BLOODY DIARRHEA": 780,
+      "HEPATITIS A": 780,
+      "CHOLERA": 780,
+      "DENGUE FEVER": 780,
+      "LEPTOSPIROSIS": 780,
+      "RABIES": 780,
+      "TYPHOID FEVER": 780,
+      "ROTAVIRAL ENTERITIS": 416,
+      "CHIKUNGUYA VIRAL DISEASE": 364
+    }
+  },
+  "cleaning": {
+    "label_rows": 780,
+    "label_missing": {},
+    "label_dup_keys": 0,
+    "label_negative": 0,
+    "label_dtypes_raw": {
+      "uuid": "str",
+      "freq": "str",
+      "date": "str",
+      "source_name": "str",
+      "source_filename": "str",
+      "adm3_pcode": "str",
+      "disease_icd10_code": "str",
+      "disease_common_name": "str",
+      "case_total": "int64"
+    },
+    "climate_atmosphere": {
+      "rows": 1336815,
+      "barangays": 183,
+      "date_min": "2003-01-01",
+      "date_max": "2022-12-31",
+      "missing": {},
+      "inf": {},
+      "dup_keys": 0
+    },
+    "climate_land": {
+      "rows": 1336815,
+      "barangays": 183,
+      "date_min": "2003-01-01",
+      "date_max": "2022-12-31",
+      "missing": {
+        "ndvi": 712
+      },
+      "inf": {},
+      "dup_keys": 0
+    },
+    "climate_indices": {
+      "rows": 43920,
+      "barangays": 183,
+      "date_min": "2003-01-01",
+      "date_max": "2022-12-01",
+      "missing": {},
+      "inf": {},
+      "dup_keys": 0
+    },
+    "pop_years": [
+      2000,
+      2001,
+      2002,
+      2003,
+      2004,
+      2005,
+      2006,
+      2007,
+      2008,
+      2009,
+      2010,
+      2011,
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020
+    ],
+    "ntl_years": [
+      2012,
+      2013,
+      2014,
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "ntl_missing": 154,
+    "label_weekday": {
+      "Monday": 780
+    },
+    "label_week_gaps_days": {
+      "7": 777,
+      "14": 2
+    },
+    "label_missing_weeks": [
+      "2012-12-31",
+      "2018-01-01"
+    ],
+    "implausible_daily": {
+      "tave": 0,
+      "tmin": 0,
+      "tmax": 0,
+      "rh": 0,
+      "pr": 0,
+      "wind_speed": 0
+    }
+  },
+  "weekly_shape": [
+    782,
+    29
+  ],
+  "weekly_missing": {
+    "cases": 2,
+    "ntl_mean": 208,
+    "incidence_100k": 2,
+    "log_cases": 2
+  },
+  "incomplete_climate_weeks": 1,
+  "pop_filled_years": [
+    2021,
+    2022
+  ],
+  "outliers": {
+    "iqr_upper_raw": 179.5,
+    "n_above_iqr_raw": 86,
+    "years_above_iqr_raw": {
+      "2010": 15,
+      "2012": 37,
+      "2013": 11,
+      "2014": 10,
+      "2016": 8,
+      "2019": 5
+    },
+    "iqr_upper_log": 374.5204721449952,
+    "n_above_iqr_log": 15,
+    "top_weeks": {
+      "2012-07-16": 522,
+      "2012-06-18": 518,
+      "2012-06-11": 514,
+      "2012-07-23": 478,
+      "2012-05-28": 464,
+      "2012-06-04": 456,
+      "2010-07-12": 441,
+      "2010-07-19": 432
+    }
+  },
+  "summary_stats": {
+    "cases": {
+      "count": 780.0,
+      "mean": 84.86,
+      "std": 81.24,
+      "min": 0.0,
+      "25%": 37.0,
+      "50%": 61.0,
+      "75%": 94.0,
+      "95%": 244.05,
+      "max": 522.0,
+      "skew": 2.53,
+      "missing": 2
+    },
+    "incidence_100k": {
+      "count": 780.0,
+      "mean": 5.66,
+      "std": 5.63,
+      "min": 0.0,
+      "25%": 2.4,
+      "50%": 3.97,
+      "75%": 6.2,
+      "95%": 16.52,
+      "max": 36.22,
+      "skew": 2.63,
+      "missing": 2
+    },
+    "tave": {
+      "count": 782.0,
+      "mean": 26.53,
+      "std": 0.64,
+      "min": 24.54,
+      "25%": 26.15,
+      "50%": 26.52,
+      "75%": 26.91,
+      "95%": 27.64,
+      "max": 28.73,
+      "skew": 0.06,
+      "missing": 0
+    },
+    "tmin": {
+      "count": 782.0,
+      "mean": 23.77,
+      "std": 0.49,
+      "min": 21.86,
+      "25%": 23.46,
+      "50%": 23.77,
+      "75%": 24.08,
+      "95%": 24.58,
+      "max": 25.41,
+      "skew": -0.22,
+      "missing": 0
+    },
+    "tmax": {
+      "count": 782.0,
+      "mean": 30.09,
+      "std": 0.98,
+      "min": 26.93,
+      "25%": 29.49,
+      "50%": 30.08,
+      "75%": 30.67,
+      "95%": 31.72,
+      "max": 33.15,
+      "skew": -0.01,
+      "missing": 0
+    },
+    "heat_index": {
+      "count": 782.0,
+      "mean": 28.71,
+      "std": 1.03,
+      "min": 25.67,
+      "25%": 28.08,
+      "50%": 28.73,
+      "75%": 29.33,
+      "95%": 30.43,
+      "max": 32.3,
+      "skew": -0.02,
+      "missing": 0
+    },
+    "pr_sum": {
+      "count": 782.0,
+      "mean": 46.06,
+      "std": 29.25,
+      "min": 0.0,
+      "25%": 23.92,
+      "50%": 43.29,
+      "75%": 65.28,
+      "95%": 96.77,
+      "max": 172.04,
+      "skew": 0.57,
+      "missing": 0
+    },
+    "pr_max_day": {
+      "count": 782.0,
+      "mean": 18.27,
+      "std": 10.53,
+      "min": 0.0,
+      "25%": 11.18,
+      "50%": 17.37,
+      "75%": 24.3,
+      "95%": 37.13,
+      "max": 60.91,
+      "skew": 0.66,
+      "missing": 0
+    },
+    "rain_days": {
+      "count": 782.0,
+      "mean": 4.4,
+      "std": 1.94,
+      "min": 0.0,
+      "25%": 3.0,
+      "50%": 5.0,
+      "75%": 6.0,
+      "95%": 7.0,
+      "max": 7.0,
+      "skew": -0.53,
+      "missing": 0
+    },
+    "rh": {
+      "count": 782.0,
+      "mean": 80.28,
+      "std": 3.64,
+      "min": 67.68,
+      "25%": 78.24,
+      "50%": 80.91,
+      "75%": 82.85,
+      "95%": 85.14,
+      "max": 87.64,
+      "skew": -0.85,
+      "missing": 0
+    },
+    "wind_speed": {
+      "count": 782.0,
+      "mean": 1.26,
+      "std": 0.54,
+      "min": 0.28,
+      "25%": 0.88,
+      "50%": 1.13,
+      "75%": 1.56,
+      "95%": 2.31,
+      "max": 3.26,
+      "skew": 0.98,
+      "missing": 0
+    },
+    "solar_rad": {
+      "count": 782.0,
+      "mean": 201.54,
+      "std": 31.4,
+      "min": 108.88,
+      "25%": 179.21,
+      "50%": 202.58,
+      "75%": 223.39,
+      "95%": 251.35,
+      "max": 286.62,
+      "skew": -0.1,
+      "missing": 0
+    },
+    "uv_rad": {
+      "count": 782.0,
+      "mean": 25.07,
+      "std": 3.53,
+      "min": 13.99,
+      "25%": 22.56,
+      "50%": 25.16,
+      "75%": 27.61,
+      "95%": 30.61,
+      "max": 34.15,
+      "skew": -0.19,
+      "missing": 0
+    },
+    "ndvi": {
+      "count": 782.0,
+      "mean": 0.61,
+      "std": 0.03,
+      "min": 0.48,
+      "25%": 0.6,
+      "50%": 0.61,
+      "75%": 0.62,
+      "95%": 0.64,
+      "max": 0.66,
+      "skew": -1.43,
+      "missing": 0
+    },
+    "spi3": {
+      "count": 782.0,
+      "mean": 0.24,
+      "std": 0.92,
+      "min": -2.42,
+      "25%": -0.46,
+      "50%": 0.36,
+      "75%": 0.95,
+      "95%": 1.55,
+      "max": 1.94,
+      "skew": -0.51,
+      "missing": 0
+    },
+    "spi6": {
+      "count": 782.0,
+      "mean": 0.29,
+      "std": 0.91,
+      "min": -2.38,
+      "25%": -0.4,
+      "50%": 0.5,
+      "75%": 1.03,
+      "95%": 1.45,
+      "max": 1.67,
+      "skew": -0.65,
+      "missing": 0
+    },
+    "pnp": {
+      "count": 782.0,
+      "mean": 108.05,
+      "std": 40.3,
+      "min": 9.4,
+      "25%": 82.24,
+      "50%": 104.37,
+      "75%": 133.09,
+      "95%": 174.34,
+      "max": 243.53,
+      "skew": 0.36,
+      "missing": 0
+    }
+  },
+  "yearly": {
+    "2008": {
+      "cases": 2619.0,
+      "peak_week": 97.0,
+      "median_week": 45.0,
+      "population": 1332435.8,
+      "incidence_100k": 196.6
+    },
+    "2009": {
+      "cases": 3164.0,
+      "peak_week": 93.0,
+      "median_week": 60.0,
+      "population": 1360901.6,
+      "incidence_100k": 232.5
+    },
+    "2010": {
+      "cases": 6985.0,
+      "peak_week": 441.0,
+      "median_week": 77.0,
+      "population": 1383100.5,
+      "incidence_100k": 505.0
+    },
+    "2011": {
+      "cases": 3369.0,
+      "peak_week": 126.0,
+      "median_week": 58.0,
+      "population": 1409673.2,
+      "incidence_100k": 239.0
+    },
+    "2012": {
+      "cases": 13387.0,
+      "peak_week": 522.0,
+      "median_week": 223.0,
+      "population": 1441221.1,
+      "incidence_100k": 928.9
+    },
+    "2013": {
+      "cases": 6765.0,
+      "peak_week": 239.0,
+      "median_week": 123.5,
+      "population": 1478952.5,
+      "incidence_100k": 457.4
+    },
+    "2014": {
+      "cases": 5560.0,
+      "peak_week": 264.0,
+      "median_week": 83.0,
+      "population": 1500099.8,
+      "incidence_100k": 370.6
+    },
+    "2015": {
+      "cases": 2191.0,
+      "peak_week": 88.0,
+      "median_week": 39.5,
+      "population": 1537307.6,
+      "incidence_100k": 142.5
+    },
+    "2016": {
+      "cases": 5664.0,
+      "peak_week": 384.0,
+      "median_week": 81.0,
+      "population": 1569199.9,
+      "incidence_100k": 360.9
+    },
+    "2017": {
+      "cases": 1827.0,
+      "peak_week": 70.0,
+      "median_week": 29.0,
+      "population": 1602223.5,
+      "incidence_100k": 114.0
+    },
+    "2018": {
+      "cases": 2686.0,
+      "peak_week": 112.0,
+      "median_week": 54.0,
+      "population": 1636633.4,
+      "incidence_100k": 164.1
+    },
+    "2019": {
+      "cases": 4184.0,
+      "peak_week": 245.0,
+      "median_week": 64.5,
+      "population": 1669639.2,
+      "incidence_100k": 250.6
+    },
+    "2020": {
+      "cases": 1121.0,
+      "peak_week": 66.0,
+      "median_week": 19.0,
+      "population": 1706761.9,
+      "incidence_100k": 65.7
+    },
+    "2021": {
+      "cases": 2589.0,
+      "peak_week": 110.0,
+      "median_week": 43.0,
+      "population": 1706761.9,
+      "incidence_100k": 151.7
+    },
+    "2022": {
+      "cases": 4081.0,
+      "peak_week": 126.0,
+      "median_week": 84.5,
+      "population": 1706761.9,
+      "incidence_100k": 239.1
+    }
+  },
+  "monthly_mean": {
+    "1": {
+      "mean": 67.4,
+      "median": 58.5
+    },
+    "2": {
+      "mean": 64.9,
+      "median": 48.0
+    },
+    "3": {
+      "mean": 53.4,
+      "median": 40.0
+    },
+    "4": {
+      "mean": 56.5,
+      "median": 41.5
+    },
+    "5": {
+      "mean": 73.8,
+      "median": 44.5
+    },
+    "6": {
+      "mean": 114.6,
+      "median": 86.0
+    },
+    "7": {
+      "mean": 164.5,
+      "median": 106.0
+    },
+    "8": {
+      "mean": 132.6,
+      "median": 90.5
+    },
+    "9": {
+      "mean": 99.4,
+      "median": 86.0
+    },
+    "10": {
+      "mean": 71.0,
+      "median": 65.0
+    },
+    "11": {
+      "mean": 61.8,
+      "median": 63.0
+    },
+    "12": {
+      "mean": 55.8,
+      "median": 49.0
+    }
+  },
+  "season_freq": {
+    "Jun-Nov": 393,
+    "Dec-May": 389
+  },
+  "period_freq": {
+    "Pre-COVID (2008-19)": 626,
+    "COVID (2020-22)": 156
+  },
+  "collinear_pairs": {
+    "solar_rad ~ uv_rad": 0.99,
+    "tave ~ heat_index": 0.95,
+    "tave ~ tmax": 0.91,
+    "pr_sum ~ pr_max_day": 0.84,
+    "tmin ~ heat_index": 0.81,
+    "spi3 ~ spi6": 0.81,
+    "tmax ~ heat_index": 0.81,
+    "pr_sum ~ rain_days": 0.76,
+    "tmax ~ solar_rad": 0.76,
+    "tmax ~ uv_rad": 0.75,
+    "tave ~ tmin": 0.74
+  },
+  "autocorr_log_cases": {
+    "1": 0.895,
+    "2": 0.845,
+    "4": 0.773,
+    "8": 0.609,
+    "13": 0.417,
+    "26": 0.249,
+    "52": 0.267
+  },
+  "best_lag_raw": {
+    "tave": {
+      "lag": 10,
+      "rho": 0.146,
+      "rho_lag0": -0.038
+    },
+    "tmin": {
+      "lag": 9,
+      "rho": 0.23,
+      "rho_lag0": 0.036
+    },
+    "tmax": {
+      "lag": 3,
+      "rho": -0.107,
+      "rho_lag0": -0.082
+    },
+    "heat_index": {
+      "lag": 10,
+      "rho": 0.205,
+      "rho_lag0": 0.016
+    },
+    "pr_sum": {
+      "lag": 7,
+      "rho": 0.195,
+      "rho_lag0": 0.055
+    },
+    "pr_max_day": {
+      "lag": 6,
+      "rho": 0.179,
+      "rho_lag0": 0.05
+    },
+    "rain_days": {
+      "lag": 7,
+      "rho": 0.189,
+      "rho_lag0": 0.057
+    },
+    "rh": {
+      "lag": 4,
+      "rho": 0.217,
+      "rho_lag0": 0.116
+    },
+    "wind_speed": {
+      "lag": 7,
+      "rho": -0.246,
+      "rho_lag0": -0.143
+    },
+    "solar_rad": {
+      "lag": 16,
+      "rho": 0.173,
+      "rho_lag0": -0.025
+    },
+    "uv_rad": {
+      "lag": 16,
+      "rho": 0.187,
+      "rho_lag0": -0.021
+    },
+    "ndvi": {
+      "lag": 3,
+      "rho": 0.333,
+      "rho_lag0": 0.303
+    },
+    "spi3": {
+      "lag": 3,
+      "rho": 0.144,
+      "rho_lag0": 0.103
+    },
+    "spi6": {
+      "lag": 4,
+      "rho": 0.102,
+      "rho_lag0": 0.08
+    },
+    "pnp": {
+      "lag": 7,
+      "rho": 0.14,
+      "rho_lag0": -0.02
+    }
+  },
+  "best_lag_anomaly": {
+    "tave": {
+      "lag": 4,
+      "rho": -0.117,
+      "rho_lag0": -0.085
+    },
+    "tmin": {
+      "lag": 0,
+      "rho": -0.068,
+      "rho_lag0": -0.068
+    },
+    "tmax": {
+      "lag": 4,
+      "rho": -0.145,
+      "rho_lag0": -0.082
+    },
+    "heat_index": {
+      "lag": 1,
+      "rho": -0.086,
+      "rho_lag0": -0.072
+    },
+    "pr_sum": {
+      "lag": 6,
+      "rho": 0.076,
+      "rho_lag0": -0.01
+    },
+    "pr_max_day": {
+      "lag": 6,
+      "rho": 0.105,
+      "rho_lag0": 0.033
+    },
+    "rain_days": {
+      "lag": 0,
+      "rho": -0.075,
+      "rho_lag0": -0.075
+    },
+    "rh": {
+      "lag": 4,
+      "rho": 0.152,
+      "rho_lag0": 0.048
+    },
+    "wind_speed": {
+      "lag": 7,
+      "rho": -0.053,
+      "rho_lag0": 0.03
+    },
+    "solar_rad": {
+      "lag": 4,
+      "rho": -0.104,
+      "rho_lag0": -0.024
+    },
+    "uv_rad": {
+      "lag": 4,
+      "rho": -0.111,
+      "rho_lag0": -0.03
+    },
+    "ndvi": {
+      "lag": 2,
+      "rho": 0.235,
+      "rho_lag0": 0.232
+    },
+    "spi3": {
+      "lag": 2,
+      "rho": 0.09,
+      "rho_lag0": 0.08
+    },
+    "spi6": {
+      "lag": 16,
+      "rho": 0.052,
+      "rho_lag0": 0.004
+    },
+    "pnp": {
+      "lag": 6,
+      "rho": 0.132,
+      "rho_lag0": 0.013
+    }
+  },
+  "monthly_climatology": {
+    "1": {
+      "cases": 67.38,
+      "pr_sum": 41.12,
+      "tave": 25.7,
+      "rh": 81.45
+    },
+    "2": {
+      "cases": 64.92,
+      "pr_sum": 34.63,
+      "tave": 25.9,
+      "rh": 78.87
+    },
+    "3": {
+      "cases": 53.39,
+      "pr_sum": 29.66,
+      "tave": 26.55,
+      "rh": 77.25
+    },
+    "4": {
+      "cases": 56.45,
+      "pr_sum": 48.42,
+      "tave": 27.15,
+      "rh": 77.59
+    },
+    "5": {
+      "cases": 73.83,
+      "pr_sum": 63.99,
+      "tave": 27.09,
+      "rh": 81.29
+    },
+    "6": {
+      "cases": 114.63,
+      "pr_sum": 56.84,
+      "tave": 26.67,
+      "rh": 81.67
+    },
+    "7": {
+      "cases": 164.54,
+      "pr_sum": 54.13,
+      "tave": 26.57,
+      "rh": 81.01
+    },
+    "8": {
+      "cases": 132.59,
+      "pr_sum": 45.72,
+      "tave": 26.62,
+      "rh": 81.06
+    },
+    "9": {
+      "cases": 99.42,
+      "pr_sum": 51.97,
+      "tave": 26.7,
+      "rh": 80.17
+    },
+    "10": {
+      "cases": 71.02,
+      "pr_sum": 50.19,
+      "tave": 26.66,
+      "rh": 81.12
+    },
+    "11": {
+      "cases": 61.85,
+      "pr_sum": 40.49,
+      "tave": 26.42,
+      "rh": 81.13
+    },
+    "12": {
+      "cases": 55.77,
+      "pr_sum": 35.38,
+      "tave": 26.28,
+      "rh": 80.61
+    }
+  },
+  "groups": {
+    "season_mwu": {
+      "median_jun_nov": 78.0,
+      "median_dec_may": 47.0,
+      "p": 5.285751461232249e-21
+    },
+    "covid_mwu": {
+      "median_pre": 65.0,
+      "median_covid": 41.5,
+      "p": 1.776733601878125e-11
+    },
+    "year_terciles": {
+      "low": [
+        2008,
+        2015,
+        2017,
+        2020,
+        2021
+      ],
+      "mid": [
+        2009,
+        2011,
+        2018,
+        2019,
+        2022
+      ],
+      "high": [
+        2010,
+        2012,
+        2013,
+        2014,
+        2016
+      ]
+    },
+    "jan_jun_climate_high_vs_low_years": {
+      "pr_sum": {
+        "mean_high": 41.38,
+        "mean_low": 47.2,
+        "p": 0.2256
+      },
+      "rain_days": {
+        "mean_high": 3.78,
+        "mean_low": 3.99,
+        "p": 0.4313
+      },
+      "rh": {
+        "mean_high": 79.29,
+        "mean_low": 79.56,
+        "p": 0.4283
+      },
+      "tave": {
+        "mean_high": 26.65,
+        "mean_low": 26.48,
+        "p": 0.0576
+      },
+      "tmin": {
+        "mean_high": 23.8,
+        "mean_low": 23.68,
+        "p": 0.0924
+      },
+      "tmax": {
+        "mean_high": 30.3,
+        "mean_low": 30.11,
+        "p": 0.0861
+      },
+      "spi3": {
+        "mean_high": -0.05,
+        "mean_low": 0.32,
+        "p": 0.0252
+      }
+    },
+    "rain_lag4_tercile": {
+      "median_log_case_anomaly": {
+        "dry": -0.023,
+        "normal": -0.002,
+        "wet": 0.041
+      },
+      "kruskal_p": 0.03709583446481486
+    }
+  },
+  "yearly_static": {
+    "spearman_pop_vs_annual_cases": -0.369,
+    "ntl_by_year": {
+      "2012": 10.535,
+      "2013": 10.466,
+      "2014": 10.035,
+      "2015": 10.539,
+      "2016": 10.293,
+      "2017": 11.206,
+      "2018": 11.683,
+      "2019": 10.06,
+      "2020": 9.558,
+      "2021": 9.029,
+      "2022": 8.822
+    }
+  }
+}

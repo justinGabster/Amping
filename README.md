@@ -15,6 +15,7 @@ The current stage is the exploratory data analysis (EDA). No model has been buil
 | `eda/davao_dengue_eda.py` | Script that produces every number and figure in the paper |
 | `eda/md_to_docx.py` | Converts the Markdown paper to Word |
 | `eda/outputs/` | Results (`results.json`, CSV tables) and figures |
+| `tools/` | Scripts to pack and restore the large climate CSVs |
 
 ## Data
 
@@ -22,14 +23,20 @@ The analysis uses the Project CCHAIN dataset.
 
 - **`datasets/`** holds 25 of the 30 CSVs, including all disease tables, `location.csv`, `calendar.csv` and the socioeconomic tables.
 - **`data/processed/`** holds the Davao City subsets of the climate data plus the weekly analysis table. With these, `eda/davao_dengue_eda.py` runs straight after cloning.
-- **Not included:** five climate CSVs, each over GitHub's 100 MB file limit:
+- **The five climate CSVs over GitHub's 100 MB file limit** are stored compressed and split in `datasets/large/`:
   - `climate_atmosphere.csv`
   - `climate_air_quality.csv`
   - `climate_timestep_check.csv`
   - `climate_land.csv`
   - `climate_atmosphere_downscaled.csv`
 
-  You only need them for another city or for climate tables the EDA didn't use. Download them from Kaggle (https://www.kaggle.com/datasets/thinkdatasci/project-cchain) into `datasets/`.
+  After cloning, rebuild them with:
+
+  ```bash
+  python tools/restore_large_data.py
+  ```
+
+  This writes the original CSVs into `datasets/` and checks each one against its SHA-256 checksum. You only need them for another city or for climate tables the EDA didn't use. To repack after changing them, run `python tools/pack_large_data.py`.
 
 Cite as: Thinking Machines Data Science (2024). *Project CCHAIN Dataset: Open validated health, climate, environment, and socioeconomic data in 12 Philippine cities.* Kaggle. https://doi.org/10.34740/kaggle/ds/4918229 (CC BY 4.0)
 

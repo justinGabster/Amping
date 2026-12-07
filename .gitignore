@@ -1,5 +1,6 @@
 # Project CCHAIN climate CSVs over GitHub's 100 MB per-file limit.
-# Download these from Kaggle into datasets/ (see README).
+# They are committed compressed in datasets/large/; rebuild with
+# python tools/restore_large_data.py
 datasets/climate_air_quality.csv
 datasets/climate_atmosphere.csv
 datasets/climate_atmosphere_downscaled.csv

@@ -1,0 +1,44 @@
+[
+  {
+    "file": "climate_air_quality.csv",
+    "bytes": 456724950,
+    "sha256": "c099c77916bf088c40573b201dd92289d75a322947a5870eda2d07ba44320bcb",
+    "parts": [
+      "climate_air_quality.csv.gz.part01",
+      "climate_air_quality.csv.gz.part02"
+    ]
+  },
+  {
+    "file": "climate_atmosphere.csv",
+    "bytes": 570037886,
+    "sha256": "b90d0803bc244a6311ee63b3deff46421ff833c6300c277f998cd7bd432383e3",
+    "parts": [
+      "climate_atmosphere.csv.gz.part01",
+      "climate_atmosphere.csv.gz.part02"
+    ]
+  },
+  {
+    "file": "climate_atmosphere_downscaled.csv",
+    "bytes": 243949312,
+    "sha256": "39232bc6c556107eb3860e382838a2c07944be340c8a16310a0ef4c2eac81ece",
+    "parts": [
+      "climate_atmosphere_downscaled.csv.gz.part01"
+    ]
+  },
+  {
+    "file": "climate_land.csv",
+    "bytes": 268986130,
+    "sha256": "20be03a9b96a5b9736a87be5a5c128f245575474537430d274b71970648f937f",
+    "parts": [
+      "climate_land.csv.gz.part01"
+    ]
+  },
+  {
+    "file": "climate_timestep_check.csv",
+    "bytes": 276107164,
+    "sha256": "54415a12e4b5370e31d35ad0e8a1bd26665f3a3523594e22118da25f5f2ce2e2",
+    "parts": [
+      "climate_timestep_check.csv.gz.part01"
+    ]
+  }
+]

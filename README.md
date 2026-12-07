@@ -18,10 +18,18 @@ The current stage is the exploratory data analysis (EDA). No model has been buil
 
 ## Data
 
-The analysis uses the Project CCHAIN dataset, which is not included in this repository (about 1.9 GB).
+The analysis uses the Project CCHAIN dataset.
 
-1. Download it from Kaggle: https://www.kaggle.com/datasets/thinkdatasci/project-cchain
-2. Unzip the CSV files into a `datasets/` folder at the repository root.
+- **`datasets/`** holds 25 of the 30 CSVs, including all disease tables, `location.csv`, `calendar.csv` and the socioeconomic tables.
+- **`data/processed/`** holds the Davao City subsets of the climate data plus the weekly analysis table. With these, `eda/davao_dengue_eda.py` runs straight after cloning.
+- **Not included:** five climate CSVs, each over GitHub's 100 MB file limit:
+  - `climate_atmosphere.csv`
+  - `climate_air_quality.csv`
+  - `climate_timestep_check.csv`
+  - `climate_land.csv`
+  - `climate_atmosphere_downscaled.csv`
+
+  You only need them for another city or for climate tables the EDA didn't use. Download them from Kaggle (https://www.kaggle.com/datasets/thinkdatasci/project-cchain) into `datasets/`.
 
 Cite as: Thinking Machines Data Science (2024). *Project CCHAIN Dataset: Open validated health, climate, environment, and socioeconomic data in 12 Philippine cities.* Kaggle. https://doi.org/10.34740/kaggle/ds/4918229 (CC BY 4.0)
 
@@ -33,4 +41,4 @@ python eda/davao_dengue_eda.py   # writes eda/outputs/ and caches filtered data 
 python eda/md_to_docx.py         # rebuilds the Word version of the paper
 ```
 
-The first run reads the large climate CSVs in chunks (about 1–2 minutes). Later runs use the cached Parquet files.
+For Davao City the script reads the cached Parquet files in `data/processed/`. For a new city it needs the large climate CSVs, which it reads in chunks (about 1–2 minutes).

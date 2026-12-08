@@ -303,7 +303,7 @@ Lagged Spearman correlation between each climate variable at week t−L and log 
   - relative humidity at a 4-week lag (ρ = 0.15)
   - the precipitation index `pnp` at a 6-week lag (0.13)
   - extreme daily rainfall at a 6-week lag (0.11)
-  - a weak negative effect of temperature at a 4-week lag (`tmax` −0.15, `tave` −0.12). Weeks warmer than usual come before slightly fewer cases. This matches Iguchi et al. (2018), who found higher dengue risk in Davao near 26 °C and lower risk at 27–31 °C.
+  - a weak negative effect of temperature at a 4-week lag (`tmax` −0.15, `tave` −0.12). Weeks warmer than usual come before slightly fewer cases. This fits Seposo et al. (2023), who found that dengue risk in the Philippines rises with mean temperature up to about 27.5 °C and falls beyond it, with large differences between provinces. Davao's weekly mean temperature (about 26.5 °C) sits near the top of that curve, where extra warmth adds little.
 - **NDVI's correlation is suspicious.** NDVI correlates at about 0.23 at every lag, even after the seasonal correction. A flat lag profile like this suggests a slow trend shared by NDVI and cases, not a mechanism with a delay. NDVI should be checked for long-term trend before using it as a feature.
 
 ### 5.3 Group comparisons
@@ -422,9 +422,9 @@ Chen, Y., Li, N., Lourenço, J., Wang, L., Cazelles, B., Dong, L., Li, B., Liu, 
 
 City Government of Davao. (2023). *Executive Order No. 25, Series of 2023: An order promulgating and adopting the implementing rules and regulations of City Ordinance No. 0401-20, Series of 2020, otherwise known as the Davao City Mosquito-Borne Diseases Prevention and Control Program*. https://davaocity.gov.ph/wp-content/uploads/2023/09/Signed_RCD-2023-90847_ASD092523-17-EO-25-23_compressed.pdf
 
-City Government of Davao. (2026a, January 29). *Davao City 2025 dengue figure down vs 2024*. https://davaocity.gov.ph/
+City Government of Davao. (2026a, January 29). *Davao City 2025 dengue figure down vs 2024*. https://davaocity.gov.ph/health/davao-city-2025-dengue-figure-down-vs-2024/
 
-City Government of Davao. (2026b, June 15). *DCHO report: Dengue drops 61.53%*. https://davaocity.gov.ph/
+City Government of Davao. (2026b, June 15). *DCHO report: Dengue drops 61.53%*. https://davaocity.gov.ph/health/dcho-report-dengue-drops-61-53/
 
 Colón-González, F. J., Gibb, R., Khan, K., Watts, A., Lowe, R., & Brady, O. J. (2023). Projecting the future incidence and burden of dengue in Southeast Asia. *Nature Communications, 14*, Article 5439. https://doi.org/10.1038/s41467-023-41017-y
 
@@ -438,11 +438,11 @@ Fang, L., Hu, W., & Pan, G. (2024). Meteorological factors cannot be ignored in 
 
 Hinay, A. A., Jr., Reyes, J. A. H., & Plaza, G. C. G. (2026). Temporal trends in dengue incidence and mortality across surveillance case classifications: A 13-year analysis from Davao City, Philippines. *Frontiers in Tropical Diseases, 7*, Article 1899788. https://doi.org/10.3389/fitd.2026.1899788
 
-Iguchi, J. A., Seposo, X. T., & Honda, Y. (2018). Meteorological factors affecting dengue incidence in Davao, Philippines. *BMC Public Health, 18*(1), Article 629. https://doi.org/10.1186/s12889-018-5532-4
-
 Leung, X. Y., Islam, R. M., Adhami, M., Ilic, D., McDonald, L., Palawaththa, S., Diug, B., Munshi, S. U., & Karim, M. N. (2023). A systematic review of dengue outbreak prediction models: Current scenario and future directions. *PLOS Neglected Tropical Diseases, 17*(2), Article e0010631. https://doi.org/10.1371/journal.pntd.0010631
 
 Ombay, G. (2025, April 2). DOH expecting a big dengue outbreak in 2025. *GMA News Online*. https://www.gmanetwork.com/news/topstories/nation/941335/doh-expecting-a-big-dengue-outbreak-in-2025/story/
+
+Seposo, X., Valenzuela, S., & Apostol, G. L. (2023). Socio-economic factors and its influence on the association between temperature and dengue incidence in 61 provinces of the Philippines, 2010?2019. *PLOS Neglected Tropical Diseases, 17*(10), Article e0011700. https://doi.org/10.1371/journal.pntd.0011700
 
 Thinking Machines Data Science. (n.d.-a). *Project CCHAIN: Linking village-level data on climatic impact-drivers, socioeconomic vulnerability, and environmental conditions to health impacts across 12 Philippine cities*. https://thinkingmachines.github.io/project-cchain/
 
@@ -458,7 +458,6 @@ World Health Organization. (2025). Dengue: Global situation, surveillance and pr
 
 World Health Organization. (2026). Global dengue update. *Weekly Epidemiological Record, 101*(40), 285–289. https://www.who.int/publications/i/item/who-wer10140-285-289
 
-> **Before submission:** the two City Government of Davao (2026a, 2026b) entries come from a Google search summary. Replace `https://davaocity.gov.ph/` with each article's own page URL after opening it.
 
 ---
 

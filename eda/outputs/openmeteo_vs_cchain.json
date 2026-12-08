@@ -1,0 +1,46 @@
+{
+  "tave": {
+    "pearson_r_weekly": 1.0,
+    "mean_cchain": 26.39,
+    "mean_openmeteo": 27.16,
+    "mean_diff": 0.78,
+    "mae": 0.78
+  },
+  "tmin": {
+    "pearson_r_weekly": 0.997,
+    "mean_cchain": 23.64,
+    "mean_openmeteo": 24.28,
+    "mean_diff": 0.64,
+    "mae": 0.64
+  },
+  "tmax": {
+    "pearson_r_weekly": 1.0,
+    "mean_cchain": 29.83,
+    "mean_openmeteo": 30.73,
+    "mean_diff": 0.89,
+    "mae": 0.89
+  },
+  "pr": {
+    "pearson_r_weekly": 0.661,
+    "mean_cchain": 50.73,
+    "mean_openmeteo": 46.55,
+    "mean_diff": -4.17,
+    "mae": 20.17
+  },
+  "rh": {
+    "pearson_r_weekly": 0.955,
+    "mean_cchain": 80.64,
+    "mean_openmeteo": 82.12,
+    "mean_diff": 1.48,
+    "mae": 1.5
+  },
+  "_meta": {
+    "period": [
+      "2021-01-01",
+      "2022-12-31"
+    ],
+    "weeks": 105,
+    "points": 183,
+    "source": "Open-Meteo Historical Weather API, models=era5"
+  }
+}

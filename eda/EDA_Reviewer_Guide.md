@@ -53,7 +53,7 @@ The argument runs in this order:
 7. A forecast would let the city act before cases rise.
 8. *Amping* differs from the dataset creators' Zamboanga model.
 
-**How it was made:** from a web search of sources published in 2021 or later (see Section 9). The Davao percentages (−84%, −68%, −73%) were computed from the dataset's annual totals.
+**How it was made:** from a web search of sources published from 2022 to 2026 (see Section 9). The Davao percentages (−84%, −68%, −73%) were computed from the dataset's annual totals.
 
 **What it means:** this section answers the obvious objection, "Davao's cases are going down, so why study this?" The answer is that drops are part of the dengue cycle, and the next rise is when a warning matters.
 
@@ -248,7 +248,7 @@ This is the most important section, and the one most likely to get questions.
   - humidity 4 weeks earlier
   - heavy-rain days 6 weeks earlier
   - the precipitation index 6 weeks earlier
-  - a small negative temperature effect. Unusually warm weeks come before slightly fewer cases, which agrees with Iguchi et al. (2018) for Davao.
+  - a small negative temperature effect. Unusually warm weeks come before slightly fewer cases, which fits Seposo et al. (2023): nationally, dengue risk peaks at about 27.5 ?C, and Davao's weekly mean (about 26.5 ?C) sits near that peak.
 - **NDVI is flagged.** Its correlation is about the same at every lag. A real cause-and-effect link would peak at a specific delay, so a flat line suggests NDVI and cases both drift over the years. It's held back until checked.
 
 **How to say it in one sentence:** climate adds a small, delayed signal beyond the season, and past cases carry most of the information.

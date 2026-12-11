@@ -16,6 +16,7 @@ The current stage is the exploratory data analysis (EDA). No model has been buil
 | `eda/md_to_docx.py` | Converts the Markdown paper to Word |
 | `eda/outputs/` | Results (`results.json`, CSV tables) and figures |
 | `tools/` | Scripts to pack and restore the large climate CSVs |
+| `video/` | Narrated Remotion walkthrough of the EDA paper (see `video/README.md`) |
 
 ## Data
 

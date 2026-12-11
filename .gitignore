@@ -17,3 +17,16 @@ __pycache__/
 
 # Office lock files
 ~$*
+
+# Remotion explainer video (video/): dependencies, voice models and generated media
+video/node_modules/
+video/out/
+video/.cache/
+video/voices/
+video/voice_samples/
+video/public/audio/
+video/public/music/
+video/public/sfx/
+video/public/figures/
+video/src/data/
+

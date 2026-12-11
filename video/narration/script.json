@@ -1,0 +1,364 @@
+{
+  "voice": "en_US-lessac-high",
+  "length_scale": 1.08,
+  "sentence_pause": 0.38,
+  "scene_lead_in": 0.7,
+  "scene_tail": 1.1,
+  "pronunciations": {
+    "Project CCHAIN": "Project C-chain",
+    "CCHAIN": "C-chain",
+    "PIDSR": "P I D S R",
+    "PH112402000": "P H, one one two, four zero two, zero zero zero",
+    "Davao": "Dahvow",
+    "Amping": "Ahmping",
+    "barangays": "bah rahng guys",
+    "barangay": "bah rahng guy",
+    "Bisaya": "Bee sah yah",
+    "Parquet": "par kay",
+    "SHAP": "shap",
+    "LightGBM": "Light G B M",
+    "GLM": "G L M",
+    "CSV": "C S V",
+    "UV": "U V",
+    "4S": "four S",
+    "0401-20": "zero four zero one, dash twenty",
+    "Seposo": "Seh poh so",
+    "Kruskal-Wallis": "Krus kal Wallis",
+    "Tweedie": "Tweedy",
+    "WorldPop": "World Pop",
+    "Zamboanga": "Zahm bo ahng gah",
+    "El Niño": "El Neenyo"
+  },
+  "scenes": [
+    {
+      "id": "intro",
+      "chapter": "Introduction",
+      "title": "Amping",
+      "sentences": [
+        "Welcome to Amping, a guided walkthrough of our exploratory data analysis on weekly dengue cases in Davao City.",
+        {"t": "Amping is Bisaya for take care, and that is the whole idea behind the project.", "cue": "meaning"},
+        {"t": "We want a forecast that tells the city ahead of time when to act: when to run clean-up drives, mobilize the barangay task forces, and prepare health facilities, before cases rise.", "cue": "goal"},
+        {"t": "This video goes through the paper from start to end, but it spends most of its time on three things: how we explored the dataset, the methods we used, and what the results mean for the model we will build next.", "cue": "focus"},
+        {"t": "No model has been built yet. Everything here is the groundwork.", "cue": "nomodel"}
+      ]
+    },
+    {
+      "id": "problem",
+      "chapter": "1. Why this matters",
+      "title": "Why dengue, why Davao",
+      "sentences": [
+        "First, why dengue, and why Davao.",
+        {"t": "Dengue is the fastest-growing mosquito-borne disease in the world. In 2024, the World Health Organization received reports of about fourteen point four million cases and over eleven thousand deaths, the highest ever recorded.", "cue": "who"},
+        "In the Philippines, the Department of Health expects a large outbreak every three to five years.",
+        {"t": "Davao City follows the same boom and bust pattern. Between 2008 and 2022, the city recorded anywhere from 1,121 to 13,387 cases in a single year.", "cue": "range"},
+        {"t": "Big drops have happened several times. From 2012 to 2015, cases fell by 84 percent. From 2016 to 2017, by 68 percent. From 2019 to 2020, by 73 percent. Each drop was followed by a rebound.", "cue": "drops"},
+        "So a low year, like 2025, is not a sign that the threat is gone.",
+        {"t": "The city already has people ready to respond. City Ordinance 0401-20 created barangay mosquito-borne disease task forces that follow the Department of Health's 4S strategy.", "cue": "fourS"},
+        "Search and destroy breeding sites, secure self-protection, seek early consultation, and support fogging.",
+        {"t": "But fogging is only allowed in hotspots where cases have already risen for two consecutive weeks. By then, mosquitoes have bred and people are already infected.", "cue": "reactive"},
+        {"t": "What the city lacks is advance notice. If a model can warn four to eight weeks ahead, the city can schedule clean-ups, issue advisories, and prepare hospital beds, blood supply and test kits in that window.", "cue": "proactive"},
+        {"t": "Amping also differs from the dataset creators' own baseline for Zamboanga City. It predicts the number of cases instead of a yes or no outbreak label, it forecasts weeks ahead, and it is built for Davao.", "cue": "differs"}
+      ]
+    },
+    {
+      "id": "objectives",
+      "chapter": "1. Objectives",
+      "title": "Five guiding questions",
+      "sentences": [
+        "This exploratory analysis has one general objective: to prepare for a regression model that forecasts weekly dengue cases in Davao City several weeks ahead, from lagged climate and surveillance data.",
+        "To get there, the paper asks five guiding questions.",
+        {"t": "One. How are weekly dengue cases distributed, and how do they vary by year and season?", "cue": "q1"},
+        {"t": "Two. Is the weekly series complete and consistent enough to model?", "cue": "q2"},
+        {"t": "Three. Which climate variables move with dengue cases, and how many weeks ahead? In other words, how much warning could the city get?", "cue": "q3"},
+        {"t": "Four. How much of that climate relationship is just the shared timing of the rainy season?", "cue": "q4"},
+        {"t": "And five. Which features are redundant, and what target transform and validation design does the data call for?", "cue": "q5"},
+        {"t": "Keep these five questions in mind. Every section that follows answers one of them.", "cue": "keep"}
+      ]
+    },
+    {
+      "id": "dataset",
+      "chapter": "2. Dataset",
+      "title": "Project CCHAIN",
+      "sentences": [
+        "Now, the data. We use Project CCHAIN, short for Climate Change, Health, and Artificial Intelligence, published by Thinking Machines Data Science under a Creative Commons Attribution license.",
+        {"t": "It links twenty years of health, climate, environment and socioeconomic data, from 2003 to 2022, at barangay level, for twelve Philippine cities.", "cue": "stats"},
+        {"t": "It does not come as one flat spreadsheet. It is thirty separate CSV tables, about 1.9 gigabytes unzipped, that have to be joined on shared location and date keys.", "cue": "tables"},
+        {"t": "For this analysis we used six of them.", "cue": "six"},
+        {"t": "The label comes from the PIDSR totals table, which holds weekly city-level case counts from the Philippine Integrated Disease Surveillance and Response system of the Department of Health.", "cue": "label"},
+        {"t": "The features come from two daily climate tables, one for the atmosphere and one for the land surface, plus a monthly table of drought and precipitation indices.", "cue": "climate"},
+        {"t": "Two yearly tables add population from WorldPop and nighttime lights from satellite imagery.", "cue": "yearly"},
+        {"t": "And a location table maps every barangay code to its city code. Davao City is code PH112402000, and it has 183 barangays.", "cue": "keys"}
+      ]
+    },
+    {
+      "id": "grain",
+      "chapter": "3. Building the table",
+      "title": "Matching the label's grain",
+      "sentences": [
+        "The tables do not share the same grain, so the first methodological step is to bring everything to the grain of the label.",
+        {"t": "The label is one number per week for the whole city. Every PIDSR week starts on a Monday.", "cue": "label"},
+        {"t": "The climate tables, though, have one row per barangay per day. For Davao, that is over 1.3 million rows each.", "cue": "climate"},
+        {"t": "So we aggregate in two steps. First, for each day, we average the 183 barangays into one city value.", "cue": "step1"},
+        {"t": "Then, we group the days into Monday-start weeks, to match PIDSR.", "cue": "step2"},
+        {"t": "How we summarize each week depends on the variable. Temperature and humidity use the weekly mean. Rainfall uses the weekly total, the wettest single day, and the number of days with at least one millimeter of rain.", "cue": "agg"},
+        {"t": "Monthly drought indices are assigned to each week by the month of its Monday, and yearly population and lights by the year.", "cue": "coarse"},
+        {"t": "The result is the analysis table: 782 weeks by 29 columns, one row per week, saved as a Parquet file so it reloads in seconds.", "cue": "result"},
+        {"t": "It holds the target, which is weekly cases, its log transform, incidence per hundred thousand people, the climate features, and calendar fields such as month, season and the COVID period.", "cue": "columns"}
+      ]
+    },
+    {
+      "id": "cleaning",
+      "chapter": "3. Data cleaning",
+      "title": "Missing values and duplicates",
+      "sentences": [
+        "Before analysis, we checked the data for missing values, duplicates, outliers and format problems. This answers guiding question two.",
+        {"t": "The dengue series itself has no null values. But when we lined it up against a complete weekly calendar, two weeks were missing: December 31, 2012, and January 1, 2018. Both sit at year boundaries.", "cue": "missing"},
+        {"t": "We left those two weeks empty instead of filling them in. That matters for lagging. When a feature says four weeks earlier, it has to mean exactly four calendar weeks, not four rows.", "cue": "lagging"},
+        {"t": "The atmosphere table had no missing or infinite values. The land table had 712 missing vegetation index values out of 1.3 million rows, which is 0.05 percent, and they disappear in the weekly averages.", "cue": "climate"},
+        {"t": "Population ends in 2020, so it was carried forward to 2021 and 2022. Nighttime lights only start in 2012, so the earlier weeks are left empty.", "cue": "yearly"},
+        {"t": "There were no duplicate rows, either in the dengue series or in the climate tables.", "cue": "dupes"},
+        {"t": "And a plausibility check found no daily climate value outside physical ranges, such as humidity above one hundred percent or negative rainfall.", "cue": "plaus"},
+        {"t": "The verdict: 780 of 782 weeks have data, the two gaps are known, and the series is complete enough to model.", "cue": "verdict"}
+      ]
+    },
+    {
+      "id": "outliers",
+      "chapter": "3. Outliers",
+      "title": "Keep the epidemic peaks",
+      "sentences": [
+        {"t": "Next, outliers. We used the interquartile range rule. Any week above the third quartile plus one and a half times the interquartile range is flagged.", "cue": "rule"},
+        {"t": "On the raw scale, that threshold is 179.5 cases, and it flags 86 weeks.", "cue": "raw"},
+        {"t": "37 of them are in 2012, 15 in 2010, and the rest in 2013, 2014, 2016 and 2019.", "cue": "years"},
+        {"t": "The largest single week was July 16, 2012, with 522 cases.", "cue": "top"},
+        {"t": "On the log scale, the same rule flags only 15 weeks.", "cue": "log"},
+        {"t": "We decided to keep every one of them. These are not data errors. They are real epidemic peaks, and they are exactly the events an early warning model most needs to learn.", "cue": "keep"},
+        {"t": "Instead of deleting them, we handle their influence through the choice of target transform and loss function, which we will come back to.", "cue": "handle"}
+      ]
+    },
+    {
+      "id": "distribution",
+      "chapter": "4. The target",
+      "title": "Weekly dengue cases, 2008 to 2022",
+      "sentences": [
+        "Now the univariate analysis, starting with the target.",
+        {"t": "This is every week from 2008 to 2022. The median week has 61 cases, the average is about 85, and the worst week reached 522.", "cue": "series"},
+        {"t": "Notice the shape. Most weeks are quiet, and a few epidemic bursts tower over them, especially 2010 and 2012.", "cue": "bursts"},
+        {"t": "That gives a right-skewed distribution, with a skew of 2.53.", "cue": "hist"},
+        {"t": "Even more important, the variance is about 78 times the mean. In statistics, that is called overdispersion.", "cue": "overdisp"},
+        {"t": "It matters because a simple Poisson count model assumes the variance equals the mean. Our data breaks that assumption badly, so we need a model that tolerates extra spread.", "cue": "poisson"},
+        {"t": "When we take the log of one plus cases, the distribution becomes nearly symmetric. That is a strong hint for the target transform.", "cue": "log"},
+        {"t": "And zero-case weeks almost never happen, so we do not need special handling for excess zeros.", "cue": "zeros"}
+      ]
+    },
+    {
+      "id": "annual",
+      "chapter": "4. Years",
+      "title": "Boom and bust, year by year",
+      "sentences": [
+        {"t": "Zooming out to years, this chart shows annual totals.", "cue": "bars"},
+        {"t": "The spread is huge. 2020 had 1,121 cases. 2012 had 13,387, about twelve times more.", "cue": "extremes"},
+        {"t": "You can see the cycle: high years in 2010, 2012 to 2014, and 2016, each followed by a crash and then a rebound.", "cue": "cycle"},
+        {"t": "After the 2020 low, cases rose again to 2,589 in 2021 and 4,081 in 2022.", "cue": "rebound"},
+        {"t": "Outside our data, the city reported 7,157 cases in 2024 and 3,335 in 2025. That drop looks exactly like the earlier ones, which is why the paper argues the city should not stand down.", "cue": "recent"},
+        {"t": "One more observation affects the modeling. The 2012 epidemic falls in the early years, which will be on the training side of a time split. So the test years, whose highest week was 245 in 2019, stay within the range the model has already seen.", "cue": "train"}
+      ]
+    },
+    {
+      "id": "seasonality",
+      "chapter": "4. Seasons",
+      "title": "Cases peak in July",
+      "sentences": [
+        "Within each year, there is a clear season.",
+        {"t": "Average weekly cases are lowest in March, at about 53, then climb from May and peak in July at about 165.", "cue": "months"},
+        {"t": "Grouping the year into two halves, June to November has a median of 78 cases a week, against 47 for December to May. That is about 1.7 times higher.", "cue": "halves"},
+        {"t": "So seasonality is real, but it is mild compared with the swings between years. Knowing the month alone will not tell you whether this is a 2012 or a 2017.", "cue": "mild"}
+      ]
+    },
+    {
+      "id": "climate",
+      "chapter": "4. Climate features",
+      "title": "How much does the weather vary?",
+      "sentences": [
+        "Now the climate features.",
+        {"t": "Temperature barely moves in Davao. The weekly mean averages 26.5 degrees Celsius, with a standard deviation of only about 0.6 degrees.", "cue": "temp"},
+        {"t": "With so little variation, temperature can only explain small changes in cases.", "cue": "small"},
+        {"t": "Rainfall is the most variable feature. Weekly totals range from zero to 172 millimeters, averaging about 46.", "cue": "rain"},
+        {"t": "Humidity averages about 80 percent, and the vegetation index sits around 0.61 with very little spread.", "cue": "rh"}
+      ]
+    },
+    {
+      "id": "redundancy",
+      "chapter": "5. Correlations",
+      "title": "Which features repeat each other?",
+      "sentences": [
+        "From here, we move to bivariate and multivariate analysis, which answers questions three, four and five.",
+        {"t": "We used Spearman correlation throughout. It measures whether two variables rise and fall together in rank order, from minus one to plus one. Unlike Pearson correlation, it does not assume a straight line and is not dominated by outliers, which suits our skewed counts.", "cue": "def"},
+        {"t": "This matrix shows every pair of features.", "cue": "matrix"},
+        {"t": "Several pairs are nearly duplicates. Solar and UV radiation correlate at 0.99. Mean temperature and heat index at 0.95. Mean and maximum temperature at 0.91. Total rainfall and the wettest day at 0.84.", "cue": "pairs"},
+        {"t": "Putting near-duplicates into a model splits their credit and makes the explanations unstable. So for each cluster, we will keep one representative.", "cue": "keepone"}
+      ]
+    },
+    {
+      "id": "autocorr",
+      "chapter": "5. Past cases",
+      "title": "The strongest signal: past cases",
+      "sentences": [
+        "Now the most important single result. How well do past cases predict future cases?",
+        {"t": "This is called autocorrelation: the correlation of the series with itself, shifted back by a number of weeks.", "cue": "def"},
+        {"t": "For log cases, it is 0.90 one week back, 0.85 two weeks back, 0.77 at four weeks, and still 0.61 at eight weeks.", "cue": "bars"},
+        {"t": "By thirteen weeks it drops to 0.42, and a full year back it is only 0.27.", "cue": "tail"},
+        {"t": "In plain terms, if cases are high now, they will very likely still be elevated a month or two from now. But last year's cases tell you little about this year.", "cue": "plain"},
+        {"t": "This makes lagged case counts the strongest feature we have, and the one every baseline will use.", "cue": "strongest"}
+      ]
+    },
+    {
+      "id": "lags",
+      "chapter": "5. Climate lags",
+      "title": "How far ahead does climate move?",
+      "sentences": [
+        "Next, climate. Because we want an early warning, every climate feature has to come from before the week we predict.",
+        {"t": "So for each variable, we computed the correlation between its value L weeks earlier and log cases in the current week, for L from zero to sixteen weeks.", "cue": "concept"},
+        {"t": "The lag with the highest correlation tells us how far ahead that variable moves.", "cue": "best"},
+        {"t": "Here are the raw results.", "cue": "raw"},
+        {"t": "The first thing to notice: every relationship is weak. No climate variable reaches a correlation of 0.35 at any lag.", "cue": "weak"},
+        {"t": "The vegetation index is highest at 0.33. Wind speed is negative, at minus 0.25 seven weeks earlier. Minimum temperature, humidity, heat index and rainfall all land around 0.2.", "cue": "values"},
+        {"t": "Rainfall's correlation peaks six to seven weeks earlier. That lead time matches biology: rain creates breeding sites, mosquitoes need time to develop, and the virus needs time to incubate in the mosquito and then in people.", "cue": "rain"}
+      ]
+    },
+    {
+      "id": "anomaly",
+      "chapter": "5. Seasonal anomalies",
+      "title": "Removing the shared season",
+      "sentences": [
+        "But there is a trap here, and avoiding it is one of the key methods of this paper.",
+        {"t": "Rainfall and dengue both follow the calendar. Both are higher in the middle of the year. Any two seasonal series will look correlated, even if one does not drive the other.", "cue": "trap"},
+        {"t": "To separate a real signal from shared timing, we computed a seasonal anomaly. For each variable, we subtracted its average for that week of the year.", "cue": "method"},
+        {"t": "What remains is how much wetter, warmer, or busier a week was than usual for that time of year.", "cue": "remains"},
+        {"t": "Then we recomputed the lag correlations on the anomalies.", "cue": "compare"},
+        {"t": "Most of the raw signal disappears. Rainfall falls from 0.20 to 0.08. Wind falls from minus 0.25 to minus 0.05. Those raw correlations were mostly the season.", "cue": "drop"},
+        {"t": "A few signals survive. Humidity four weeks earlier, at 0.15. The precipitation index six weeks earlier, at 0.13. Extreme daily rainfall six weeks earlier, at 0.11. And a weak negative effect of temperature four weeks earlier, at about minus 0.12 to minus 0.15.", "cue": "survive"},
+        {"t": "These are modest, but they are information the calendar does not already provide. That answers guiding question four: most of the raw climate relationship is shared seasonality, and the independent part is about 0.10 to 0.15.", "cue": "answer"}
+      ]
+    },
+    {
+      "id": "profile",
+      "chapter": "5. Lead time",
+      "title": "Rain first, cases later",
+      "sentences": [
+        {"t": "This chart puts the two seasonal cycles side by side.", "cue": "chart"},
+        {"t": "Rainfall rises first and peaks in May at about 64 millimeters a week. Cases follow and peak in July.", "cue": "peaks"},
+        {"t": "That gap of six to seven weeks is the natural lead time for early action. It is the window in which the city could prepare, if it knew a rise was coming.", "cue": "gap"}
+      ]
+    },
+    {
+      "id": "caution",
+      "chapter": "5. Handle with care",
+      "title": "Two results that need care",
+      "sentences": [
+        "Two results need extra care.",
+        {"t": "First, the vegetation index. It correlates at about 0.23 at every lag, even after the seasonal correction.", "cue": "ndvi"},
+        {"t": "A real mechanism with a delay would peak at a particular lag. A flat profile like this suggests a slow trend that vegetation and cases share over the years, not a cause. So we hold it back until we check it for long-term trend.", "cue": "flat"},
+        {"t": "Second, temperature. Weeks warmer than usual are followed by slightly fewer cases.", "cue": "temp"},
+        {"t": "That fits a 2023 study by Seposo and colleagues, which found that dengue risk in the Philippines rises with mean temperature up to about 27.5 degrees, then falls.", "cue": "curve"},
+        {"t": "Davao's weekly mean is about 26.5 degrees, near the top of that curve, where extra warmth adds little.", "cue": "davao"}
+      ]
+    },
+    {
+      "id": "groups",
+      "chapter": "5. Group comparisons",
+      "title": "Comparing seasons, periods and years",
+      "sentences": [
+        "The last part of the analysis compares groups of weeks and years, using rank-based tests that do not assume normally distributed data.",
+        {"t": "The rainy half of the year, June to November, has significantly more cases than December to May. The Mann-Whitney test gives a p-value below 0.001.", "cue": "season"},
+        {"t": "The COVID years, 2020 to 2022, have a median of 41.5 cases a week, against 65 before. That difference is also significant, and the paper links it to COVID-19 disruptions in reporting.", "cue": "covid"},
+        {"t": "When we split weeks by how much it rained four weeks earlier, wet weeks were followed by slightly higher case anomalies than dry weeks. The Kruskal-Wallis p-value is 0.037.", "cue": "rain"},
+        {"t": "Finally, we compared high-case years with low-case years. High years were 2010, 2012, 2013, 2014 and 2016. Low years were 2008, 2015, 2017, 2020 and 2021.", "cue": "years"},
+        {"t": "The first half of high years tended to be drier, with a lower three-month precipitation index, and slightly warmer. Several high years followed El Niño events.", "cue": "drier"},
+        {"t": "The paper treats this as a hypothesis to test, not a finding, because testing it properly needs an El Niño index from outside the dataset.", "cue": "hypothesis"},
+        {"t": "And the static features, like population and nighttime lights, change slowly and smoothly. They cannot explain when outbreaks happen, so they are dropped from the single-city model.", "cue": "static"}
+      ]
+    },
+    {
+      "id": "findings",
+      "chapter": "6. Key findings",
+      "title": "What the data told us",
+      "sentences": [
+        "Let's pull the results together.",
+        {"t": "One. The weekly series is complete and usable: 780 of 782 weeks, no duplicates, and almost no zero weeks.", "cue": "f1"},
+        {"t": "Two. Cases move in multi-year cycles, with a twelve-fold spread between the lowest and highest years.", "cue": "f2"},
+        {"t": "Three. Seasonality is real but mild. The June to November median is about 1.7 times the December to May median.", "cue": "f3"},
+        {"t": "Four. Past cases are the strongest signal, with a correlation of 0.77 four weeks back.", "cue": "f4"},
+        {"t": "Five. Climate signals are weak and need lags. Rainfall leads by about six to seven weeks, and humidity by about four.", "cue": "f5"},
+        {"t": "Six. Many climate features are redundant, and the static features carry no timing information.", "cue": "f6"}
+      ]
+    },
+    {
+      "id": "features",
+      "chapter": "7. Feature plan",
+      "title": "What goes into the model",
+      "sentences": [
+        "These findings translate directly into a feature plan.",
+        {"t": "Keep lagged log cases, from the forecast horizon up to eight weeks beyond it.", "cue": "cases"},
+        {"t": "Keep one rainfall measure, either the weekly total or the wettest day, at lags of four to ten weeks, plus rolling four-week sums.", "cue": "rain"},
+        {"t": "Keep humidity at two to six weeks. Keep one temperature measure, dropping heat index and maximum temperature. And keep one monthly wetness index.", "cue": "others"},
+        {"t": "Add week-of-year as a sine and cosine pair. This gives the model the seasonal cycle explicitly, so climate features are judged only on what they add beyond the calendar.", "cue": "season"},
+        {"t": "Drop UV radiation as a duplicate of solar radiation. Hold back the vegetation index. And drop static features for the single-city model.", "cue": "drop"}
+      ]
+    },
+    {
+      "id": "validation",
+      "chapter": "7. Modeling method",
+      "title": "How the model will be tested",
+      "sentences": [
+        "Now the methodology for the model itself.",
+        {"t": "The target is weekly cases at week t plus h, where h is the forecast horizon, for example two or four weeks ahead.", "cue": "target"},
+        {"t": "Because the counts are overdispersed and skewed, the model should use a count objective, like Poisson or Tweedie, or predict the log of one plus cases.", "cue": "objective"},
+        {"t": "For validation, we will never split randomly. A random split would let the model peek at the future.", "cue": "random"},
+        {"t": "Instead, we use walk-forward validation by year. Train through 2015, test on 2016. Then train through 2016, test on 2017. And so on.", "cue": "walk"},
+        {"t": "The COVID years, 2020 to 2022, are reported separately, because they behave differently.", "cue": "covid"},
+        {"t": "The model also has to beat three simple baselines.", "cue": "baselines"},
+        {"t": "Persistence, which says cases h weeks from now equal cases today. The seasonal mean, which uses the average for that week of the year. And a cases-only model, the same model with no climate features.", "cue": "three"},
+        {"t": "The gap between the cases-only model and the full model is the measured value of climate. If that gap is small, that is still a valid and useful result.", "cue": "gap"}
+      ]
+    },
+    {
+      "id": "models",
+      "chapter": "7. Modeling method",
+      "title": "Models, metrics and alerts",
+      "sentences": [
+        {"t": "For models, the plan is a regularized count GLM as an interpretable baseline, and gradient boosting, such as LightGBM with a Poisson objective, explained with SHAP values.", "cue": "models"},
+        {"t": "Leakage control is strict. Every feature is built only from weeks up to t. Week-of-year averages and alert thresholds are calculated from the training folds only.", "cue": "leak"},
+        {"t": "For error metrics, we report mean absolute error and root mean squared error on counts, plus the error during peak weeks, so that quiet years do not hide poor performance when it matters most.", "cue": "metrics"},
+        {"t": "Finally, the forecast has to be usable.", "cue": "usable"},
+        {"t": "Each forecast is compared with an alert level from the training data, for example the 75th percentile for that week of the year. Crossing it gives the city a simple prepare signal next to the predicted count.", "cue": "alert"},
+        {"t": "And we measure lead time: how many weeks before each actual rise the forecast crossed the alert level. That tells us how much preparation time the model really gives.", "cue": "lead"}
+      ]
+    },
+    {
+      "id": "limitations",
+      "chapter": "8. Limitations",
+      "title": "What this data cannot tell us",
+      "sentences": [
+        "Every analysis has limits, and the paper lists them openly.",
+        {"t": "The label is city-level only, so differences between barangays are hidden, and climate is averaged across 183 barangays with equal weight.", "cue": "l1"},
+        {"t": "The counts are reported cases, not true infections, and the COVID years are likely affected by disrupted reporting.", "cue": "l2"},
+        {"t": "The data ends in 2022, so the model cannot be tested on the 2023 to 2026 swings.", "cue": "l3"},
+        {"t": "The climate values come from gridded products, not from a single weather station.", "cue": "l4"},
+        {"t": "And the group tests are descriptive. They are not adjusted for multiple comparisons or autocorrelation, so their p-values overstate certainty.", "cue": "l5"}
+      ]
+    },
+    {
+      "id": "conclusion",
+      "chapter": "8. Conclusion",
+      "title": "Amping: take care, ahead of time",
+      "sentences": [
+        "To close.",
+        {"t": "Davao City cannot treat a low year as the end of the problem. Every major drop in the past fifteen years was followed by a rebound.", "cue": "c1"},
+        {"t": "The data can support an early warning forecast. The series is complete, recent cases strongly predict cases weeks later, and climate adds smaller but real signals once the season is removed.", "cue": "c2"},
+        {"t": "Rain peaks in May, and cases peak in July. That six to seven week gap is enough time to prepare, if the city knows a rise is coming.", "cue": "c3"},
+        {"t": "The next step for Amping is a count-based regression on lagged cases and lagged climate, validated year by year against simple baselines, and judged on one question: does it warn early enough for the city to act?", "cue": "c4"},
+        {"t": "Thank you for watching. Amping, and take care.", "cue": "thanks"}
+      ]
+    }
+  ]
+}
